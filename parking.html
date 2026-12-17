@@ -1,0 +1,38 @@
+
+<html>
+<head>
+<title>Parking System</title>
+</head>
+
+<body style="text-align:center;">
+
+<h1>Vehicle Parking System</h1>
+
+<input type="text" id="vehicle"
+placeholder="Enter Vehicle Number">
+
+<button onclick="park()">Park Vehicle</button>
+
+<h2>Parking Details</h2>
+
+<p id="result">No Vehicle Parked</p>
+
+<script>
+function park()
+{
+    var v = document.getElementById("vehicle").value;
+
+    if(v == "")
+    {
+        alert("Enter Vehicle Number");
+    }
+    else
+    {
+        document.getElementById("result").innerHTML =
+        "Vehicle " + v + " Parked Successfully!";
+    }
+}
+</script>
+
+</body>
+</html>
