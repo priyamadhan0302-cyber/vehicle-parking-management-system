@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Parking Management</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf0f6;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 420px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #999;
+        }
+
+        h2 {
+            color: #1565c0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            background: #1565c0;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #003c8f;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Vehicle Parking System</h2>
+
+    <input type="text" id="vehicle"
+           placeholder="Enter Vehicle Number">
+
+    <label>Parking Entry Time</label>
+    <input type="datetime-local" id="entry">
+
+    <label>Parking Exit Time</label>
+    <input type="datetime-local" id="exit">
+
+    <button onclick="calculateParking()">
+        Calculate Parking
+    </button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function calculateParking() {
+
+    let vehicle = document.getElementById("vehicle").value;
+    let entry = document.getElementById("entry").value;
+    let exit = document.getElementById("exit").value;
+
+    if (vehicle === "" || entry === "" || exit === "") {
+        alert("Please enter all details!");
+        return;
+    }
+
+    let start = new Date(entry);
+    let end = new Date(exit);
+
+    if (end <= start) {
+        alert("Exit time must be after entry time!");
+        return;
+    }
+
+    let difference = end - start;
+
+    let totalMinutes = Math.floor(difference / 60000);
+
+    let hours = Math.floor(totalMinutes / 60);
+    let minutes = totalMinutes % 60;
+
+    
+    let charge = Math.ceil(totalMinutes / 60) * 20;
+
+    document.getElementById("result").innerHTML =
+        "<h3>Parking Details</h3>" +
+        "Vehicle Number: " + vehicle.toUpperCase() + "<br><br>" +
+        "Entry Time: " + start.toLocaleString() + "<br><br>" +
+        "Exit Time: " + end.toLocaleString() + "<br><br>" +
+        "Parking Duration: " + hours + " Hours " +
+        minutes + " Minutes<br><br>" +
+        "Parking Charge: ₹" + charge;
+
+}
+
+</script>
+
+</body>
+</html>
