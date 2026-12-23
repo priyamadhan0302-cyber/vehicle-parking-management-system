@@ -143,7 +143,6 @@ oninput="this.value=this.value.toUpperCase()">
 
 <script>
 
-// Present Date and Time
 
 function showClock() {
 
@@ -157,18 +156,12 @@ function showClock() {
 setInterval(showClock, 1000);
 showClock();
 
-
-// Store Parking Details
-
 let vehicleNumber = "";
 let entryTime = "";
 let exitTime = "";
 let updatedTime = "";
 let duration = "";
 let parkingCharge = 0;
-
-
-// Calculate Parking
 
 function calculateParking() {
 
@@ -212,9 +205,6 @@ function calculateParking() {
     displayParking();
 
 }
-
-
-// Update Parking Details
 
 function updateParking() {
 
@@ -264,9 +254,6 @@ function updateParking() {
     alert("Parking Details Updated Successfully!");
 
 }
-
-
-// Display Parking Details and Receipt
 
 function displayParking() {
 
@@ -332,9 +319,6 @@ function displayParking() {
 
 }
 
-
-// Go Down Button
-
 function goDown() {
 
     document.getElementById("receipt").scrollIntoView({
@@ -342,9 +326,6 @@ function goDown() {
     });
 
 }
-
-
-// Go to Top Button
 
 function goTop() {
 
