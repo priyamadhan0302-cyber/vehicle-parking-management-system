@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vehicle Parking Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf0f6;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 420px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #999;
+        }
+
+        h2 {
+            color: #1565c0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            background: #1565c0;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #003c8f;
+        }
+
+        #result, #receipt {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+            background: #f2f7fc;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #clock {
+            color: green;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Vehicle Parking System</h2>
+
+    <h3>Present Date and Time</h3>
+    <p id="clock"></p>
+
+    <input type="text" id="vehicle"
+placeholder="Enter Vehicle Number"
+oninput="this.value=this.value.toUpperCase()">
+
+    <label>Parking Entry Time</label>
+    <input type="datetime-local" id="entry">
+
+    <label>Parking Exit Time</label>
+    <input type="datetime-local" id="exit">
+
+    <br>
+
+    <button onclick="calculateParking()">
+        Calculate Parking
+    </button>
+
+    <button onclick="updateParking()">
+        Update Parking
+    </button>
+
+    <h2>Parking Details</h2>
+
+    <div id="result">
+        No Parking Details Available
+    </div>
+
+    <h2>Parking Receipt</h2>
+
+    <div id="receipt">
+        No Receipt Available
+    </div>
+
+    <button onclick="window.print()">
+        Print Receipt
+    </button>
+
+    <br>
+
+    <button onclick="goDown()">
+        ↓ Go Down
+    </button>
+
+    <button onclick="goTop()">
+        ↑ Go to Top
+    </button>
+
+</div>
+
+<script>
+
+// Present Date and Time
+
+function showClock() {
+
+    let now = new Date();
+
+    document.getElementById("clock").innerHTML =
+        now.toLocaleString();
+
+}
+
+setInterval(showClock, 1000);
+showClock();
+
+
+// Store Parking Details
+
+let vehicleNumber = "";
+let entryTime = "";
+let exitTime = "";
+let updatedTime = "";
+let duration = "";
+let parkingCharge = 0;
+
+
+// Calculate Parking
+
+function calculateParking() {
+
+    let vehicle =
+        document.getElementById("vehicle").value;
+
+    let entry =
+        document.getElementById("entry").value;
+
+    let exit =
+        document.getElementById("exit").value;
+
+    if (vehicle.trim() === "" ||
+        entry === "" ||
+        exit === "") {
+
+        alert("Please enter all details!");
+        return;
+    }
+
+    if (!Number.isFinite(Number(vehicle))) {
+        alert("Enter a valid numeric vehicle number!");
+        return;
+    }
+
+    let start = new Date(entry);
+    let end = new Date(exit);
+
+    if (end <= start) {
+        alert("Exit time must be after entry time!");
+        return;
+    }
+
+    vehicleNumber = Number(vehicle);
+    entryTime = start;
+    exitTime = end;
+
+    let now = new Date();
+    updatedTime = now;
+
+    displayParking();
+
+}
+
+
+// Update Parking Details
+
+function updateParking() {
+
+    if (vehicleNumber === "") {
+        alert("First calculate parking details!");
+        return;
+    }
+
+    let vehicle =
+        document.getElementById("vehicle").value;
+
+    let entry =
+        document.getElementById("entry").value;
+
+    let exit =
+        document.getElementById("exit").value;
+
+    if (vehicle.trim() === "" ||
+        entry === "" ||
+        exit === "") {
+
+        alert("Please enter all details!");
+        return;
+    }
+
+    let start = new Date(entry);
+    let end = new Date(exit);
+
+    if (!Number.isFinite(Number(vehicle))) {
+        alert("Enter a valid vehicle number!");
+        return;
+    }
+
+    if (end <= start) {
+        alert("Exit time must be after entry time!");
+        return;
+    }
+
+    vehicleNumber = Number(vehicle);
+    entryTime = start;
+    exitTime = end;
+
+    updatedTime = new Date();
+
+    displayParking();
+
+    alert("Parking Details Updated Successfully!");
+
+}
+
+
+// Display Parking Details and Receipt
+
+function displayParking() {
+
+    let difference = exitTime - entryTime;
+
+    let totalMinutes = Math.floor(
+        difference / 60000
+    );
+
+    let hours = Math.floor(totalMinutes / 60);
+
+    let minutes = totalMinutes % 60;
+
+    let charge = Math.ceil(totalMinutes / 60) * 20;
+
+    parkingCharge = charge;
+
+    duration = hours + " Hours " + minutes + " Minutes";
+
+    document.getElementById("result").innerHTML =
+
+        "Vehicle Number: " + vehicleNumber + "<br><br>" +
+
+        "Entry Time: " + entryTime.toLocaleString() + "<br><br>" +
+
+        "Exit Time: " + exitTime.toLocaleString() + "<br><br>" +
+
+        "Parking Duration: " + duration + "<br><br>" +
+
+        "Parking Charge: ₹" + charge.toFixed(2);
+
+
+    document.getElementById("receipt").innerHTML =
+
+        "<hr>" +
+
+        "<h3>VEHICLE PARKING RECEIPT</h3>" +
+
+        "Vehicle Number: " + vehicleNumber + "<br><br>" +
+
+        "Entry Date and Time: " +
+        entryTime.toLocaleString() + "<br><br>" +
+
+        "Exit Date and Time: " +
+        exitTime.toLocaleString() + "<br><br>" +
+
+        "Parking Duration: " + duration + "<br><br>" +
+
+        "Parking Charge: ₹" +
+        parkingCharge.toFixed(2) + "<br><br>" +
+
+        "Updated Date: " +
+        updatedTime.toLocaleDateString() + "<br><br>" +
+
+        "Updated Time: " +
+        updatedTime.toLocaleTimeString() + "<br><br>" +
+
+        "Payment Status: PAID" +
+
+        "<hr>" +
+
+        "<h3>Thank You! Visit Again</h3>";
+
+}
+
+
+// Go Down Button
+
+function goDown() {
+
+    document.getElementById("receipt").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// Go to Top Button
+
+function goTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
