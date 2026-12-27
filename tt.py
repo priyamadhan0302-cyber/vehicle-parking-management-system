@@ -8,7 +8,6 @@ parking_records = {}
 RATE_PER_HOUR = 20
 TOTAL_SLOTS = 15
 
-# Get Date and Time
 def get_datetime():
     while True:
         try:
@@ -23,7 +22,6 @@ def get_datetime():
         except ValueError:
             print("Invalid date or time! Please try again.")
             
-# Park Vehicle
 def park_vehicle():
 
     if len(parking_records) >= TOTAL_SLOTS:
@@ -58,8 +56,6 @@ def park_vehicle():
     print("Entry Date:", entry_time.strftime("%d-%m-%Y"))
     print("Entry Time:", entry_time.strftime("%I:%M:%S %p"))
 
-
-# Update Vehicle Details
 def update_vehicle():
 
     vehicle = input("\nEnter Vehicle Number: ").strip().upper()
@@ -90,8 +86,6 @@ def update_vehicle():
 
     print("\nVehicle Details Updated Successfully!")
 
-
-# Exit Vehicle
 def exit_vehicle():
     vehicle = input("\nEnter Vehicle Number: ").strip().upper()
 
@@ -146,8 +140,6 @@ def exit_vehicle():
     print("=====================================")
     print("Thank You! Visit Again.")
 
-
-# View Parking Details
 def view_parking():
 
     print("\n========== PARKING DETAILS ==========")
@@ -169,9 +161,7 @@ def view_parking():
             print("Exit Time:",
                   record["exit"].strftime("%d-%m-%Y %I:%M %p"))
             print("Charge: Rs.", record["charge"])
-
-
-# Available Parking Slots
+            
 def available_slots():
 
     occupied = sum(
@@ -183,8 +173,6 @@ def available_slots():
     print("Occupied Slots:", occupied)
     print("Available Slots:", TOTAL_SLOTS - occupied)
 
-
-# Main Menu
 while True:
 
     print("\n================================")
